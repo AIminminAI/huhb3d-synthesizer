@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "huhb3d-synthesizer"
+version = "1.0.0"
+description = "Industrial-Grade Synthetic Data Generator for 6DoF Pose Estimation"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "Huhb3D"},
+]
+keywords = ["6dof", "pose-estimation", "synthetic-data", "bop", "coco", "yolo", "industrial", "depth"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Computer Vision",
+]
+dependencies = [
+    "numpy>=1.20",
+    "opencv-python>=4.5",
+    "Pillow>=8.0",
+]
+
+[project.optional-dependencies]
+cad = ["cadquery>=2.0"]
+augment = ["scipy>=1.7"]
+ros = ["cv-bridge", "sensor-msgs"]
+all = ["cadquery>=2.0", "scipy>=1.7"]
+dev = ["pytest>=7.0", "black", "ruff"]
+
+[project.scripts]
+huhb3d = "huhb3d_synthesizer.cli:main"
+huhb3d-generate = "huhb3d_synthesizer.cli:cmd_generate"
+huhb3d-augment = "huhb3d_synthesizer.cli:cmd_augment"
+huhb3d-verify = "huhb3d_synthesizer.cli:cmd_verify"
+
+[project.urls]
+Homepage = "https://github.com/huhb3d/synthesizer"
+Documentation = "https://github.com/huhb3d/synthesizer#readme"
+Repository = "https://github.com/huhb3d/synthesizer"

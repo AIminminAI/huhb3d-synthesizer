@@ -1,5 +1,0 @@
-[console_scripts]
-huhb3d = huhb3d_synthesizer.cli:main
-huhb3d-augment = huhb3d_synthesizer.cli:cmd_augment
-huhb3d-generate = huhb3d_synthesizer.cli:cmd_generate
-huhb3d-verify = huhb3d_synthesizer.cli:cmd_verify
